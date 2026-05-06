@@ -1,0 +1,29 @@
+/* Import all styles */
+@import './styles/global.css';
+@import './styles/navbar.css';
+@import './styles/auth.css';
+@import './styles/pages.css';
+@import './styles/dashboard.css';
+@import './styles/medicine-form.css';
+@import './styles/medicine-card.css';
+@import './styles/medicine-list.css';
+@import './styles/tracking.css';
+@import './styles/profile.css';
+@import './styles/not-found.css';
+
+/* ========== Main Content Layout ========== */
+.main-content {
+  min-height: 100vh;
+  transition: margin-left var(--transition-base);
+}
+
+.main-content--with-sidebar {
+  margin-left: var(--sidebar-width);
+}
+
+/* ========== Responsive ========== */
+@media (max-width: 768px) {
+  .main-content--with-sidebar {
+    margin-left: 72px;
+  }
+}

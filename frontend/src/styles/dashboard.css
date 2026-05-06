@@ -1,0 +1,129 @@
+/* ========== Dashboard ========== */
+.dashboard-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 36px 28px;
+}
+
+.dashboard-header {
+  margin-bottom: 36px;
+}
+
+.dashboard-header h1 {
+  font-size: 28px;
+  margin-bottom: 6px;
+  color: var(--gray-900);
+  font-weight: 700;
+}
+
+.dashboard-header p {
+  font-size: 15px;
+  color: var(--gray-500);
+}
+
+/* ========== Statistics Cards ========== */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+  margin-bottom: 40px;
+}
+
+.stat-card {
+  background: var(--surface);
+  padding: 24px;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  text-align: left;
+  position: relative;
+  overflow: hidden;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+  border: 1px solid var(--gray-100);
+}
+
+.stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
+}
+
+.stat-card:nth-child(1) { border-left: 4px solid var(--primary-500); }
+.stat-card:nth-child(2) { border-left: 4px solid var(--success); }
+.stat-card:nth-child(3) { border-left: 4px solid var(--info); }
+.stat-card:nth-child(4) { border-left: 4px solid var(--warning); }
+
+.stat-card h3 {
+  font-size: 34px;
+  color: var(--gray-900);
+  margin-bottom: 4px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.stat-card:nth-child(1) h3 { color: var(--primary-600); }
+.stat-card:nth-child(2) h3 { color: var(--success); }
+.stat-card:nth-child(3) h3 { color: var(--info); }
+.stat-card:nth-child(4) h3 { color: var(--warning); }
+
+.stat-card p {
+  font-size: 13px;
+  color: var(--gray-500);
+  margin-bottom: 0;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.stat-icon {
+  position: absolute;
+  right: 16px;
+  top: 16px;
+  font-size: 36px;
+  opacity: 0.12;
+}
+
+/* ========== Dashboard Section ========== */
+.dashboard-section {
+  margin-bottom: 40px;
+}
+
+.dashboard-section h2 {
+  font-size: 20px;
+  margin-bottom: 20px;
+  color: var(--gray-800);
+  font-weight: 600;
+}
+
+.medicines-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 18px;
+}
+
+.no-data {
+  text-align: center;
+  padding: 48px 20px;
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  color: var(--gray-500);
+  font-size: 15px;
+  border: 1px solid var(--gray-200);
+}
+
+/* ========== Responsive ========== */
+@media (max-width: 768px) {
+  .dashboard-container {
+    padding: 24px 16px;
+  }
+
+  .dashboard-header h1 {
+    font-size: 22px;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .medicines-grid {
+    grid-template-columns: 1fr;
+  }
+}

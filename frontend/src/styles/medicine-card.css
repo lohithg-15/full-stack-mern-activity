@@ -1,0 +1,168 @@
+/* ========== Medicine Card ========== */
+.medicine-card {
+  background: var(--surface);
+  padding: 22px;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition-fast);
+  border: 1px solid var(--gray-100);
+  border-left: 4px solid var(--primary-400);
+}
+
+.medicine-card:hover {
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-2px);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 16px;
+  gap: 10px;
+}
+
+.card-header h3 {
+  margin: 0;
+  color: var(--gray-900);
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.status-badge {
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  flex-shrink: 0;
+}
+
+.status-active {
+  background-color: var(--success-bg);
+  color: var(--success-text);
+}
+
+.status-inactive {
+  background-color: var(--warning-bg);
+  color: var(--warning-text);
+}
+
+.status-completed {
+  background-color: var(--info-bg);
+  color: var(--info-text);
+}
+
+/* ========== Card Details ========== */
+.card-details {
+  margin-bottom: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--gray-100);
+}
+
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  font-size: 13px;
+}
+
+.detail-row .label {
+  font-weight: 500;
+  color: var(--gray-500);
+}
+
+.detail-row .value {
+  color: var(--gray-800);
+  font-weight: 500;
+}
+
+/* ========== Card Actions ========== */
+.card-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.card-actions .btn-small {
+  padding: 7px 12px;
+  font-size: 12px;
+  flex: 1;
+  min-width: 72px;
+  border-radius: var(--radius-sm);
+}
+
+/* ========== Tracking Options ========== */
+.tracking-options {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--gray-100);
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.track-btn {
+  flex: 1;
+  min-width: 72px;
+  padding: 9px;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-weight: 600;
+  font-family: inherit;
+  font-size: 13px;
+  transition: all var(--transition-fast);
+}
+
+.track-btn.taken {
+  background-color: var(--success);
+  color: white;
+}
+
+.track-btn.missed {
+  background-color: var(--danger);
+  color: white;
+}
+
+.track-btn.skipped {
+  background-color: var(--warning);
+  color: var(--gray-900);
+}
+
+.track-btn:hover {
+  opacity: 0.88;
+  transform: translateY(-1px);
+}
+
+/* ========== Completed Card ========== */
+.medicine-card--completed {
+  border-left-color: var(--success);
+  opacity: 0.75;
+  background: var(--gray-50);
+}
+
+.medicine-card--completed:hover {
+  opacity: 0.9;
+}
+
+.medicine-card--completed .card-header h3 {
+  text-decoration: line-through;
+  color: var(--gray-500);
+}
+
+/* ========== Responsive ========== */
+@media (max-width: 768px) {
+  .card-actions,
+  .tracking-options {
+    gap: 6px;
+  }
+
+  .card-actions .btn-small,
+  .track-btn {
+    min-width: 56px;
+    padding: 6px 8px;
+  }
+}

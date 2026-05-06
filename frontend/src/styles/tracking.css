@@ -1,0 +1,154 @@
+/* ========== Tracking History ========== */
+.tracking-container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 36px 28px;
+}
+
+.tracking-container > h1 {
+  margin-bottom: 28px;
+  font-size: 24px;
+  color: var(--gray-900);
+  font-weight: 700;
+}
+
+/* ========== Tracking Filter ========== */
+.tracking-filter {
+  background: var(--surface);
+  padding: 20px;
+  border-radius: var(--radius-lg);
+  margin-bottom: 24px;
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  box-shadow: var(--shadow-xs);
+  border: 1px solid var(--gray-100);
+}
+
+.tracking-filter .filter-group {
+  flex: 1;
+  min-width: 200px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.tracking-filter .filter-group label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 500;
+  color: var(--gray-600);
+  font-size: 13px;
+}
+
+.tracking-filter .filter-group input {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1.5px solid var(--gray-200);
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-family: inherit;
+  background: var(--gray-50);
+  transition: border-color var(--transition-fast);
+}
+
+.tracking-filter .filter-group input:focus {
+  outline: none;
+  border-color: var(--primary-400);
+  box-shadow: 0 0 0 3px var(--primary-50);
+}
+
+/* ========== Tracking List ========== */
+.tracking-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tracking-item {
+  background: var(--surface);
+  padding: 20px 22px;
+  border-radius: var(--radius-lg);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: var(--shadow-xs);
+  border: 1px solid var(--gray-100);
+  transition: all var(--transition-fast);
+}
+
+.tracking-item:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-1px);
+}
+
+.tracking-info h3 {
+  margin: 0 0 4px 0;
+  color: var(--gray-900);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.tracking-info p {
+  margin: 2px 0;
+  font-size: 13px;
+  color: var(--gray-500);
+}
+
+.tracking-info .dosage {
+  font-weight: 600;
+  color: var(--primary-600);
+}
+
+.tracking-status {
+  padding: 10px 22px;
+  border-radius: var(--radius-md);
+  text-align: center;
+  color: white;
+  font-weight: 600;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.tracking-status span {
+  font-size: 18px;
+}
+
+.no-data {
+  text-align: center;
+  padding: 56px 20px;
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  color: var(--gray-500);
+  font-size: 15px;
+  border: 1px solid var(--gray-200);
+}
+
+/* ========== Responsive ========== */
+@media (max-width: 768px) {
+  .tracking-container {
+    padding: 24px 16px;
+  }
+
+  .tracking-filter {
+    flex-direction: column;
+  }
+
+  .tracking-filter .filter-group {
+    min-width: 100%;
+  }
+
+  .tracking-item {
+    flex-direction: column;
+    gap: 14px;
+    text-align: center;
+  }
+
+  .tracking-status {
+    width: 100%;
+    justify-content: center;
+  }
+}
