@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import '../styles/navbar.css';
@@ -6,7 +6,6 @@ import '../styles/navbar.css';
 const Navbar = () => {
   const { user, logout } = useAuth();
   const location = useLocation();
-  const [collapsed, setCollapsed] = useState(false);
 
   const handleLogout = () => {
     logout();
@@ -34,64 +33,57 @@ const Navbar = () => {
   }
 
   return (
-    <aside className={`sidebar ${collapsed ? 'sidebar--collapsed' : ''}`}>
+    <aside className="sidebar">
       {/* Logo */}
       <div className="sidebar-header">
         <Link to="/dashboard" className="sidebar-logo">
           <span className="logo-icon">💊</span>
-          {!collapsed && <span className="logo-text">MedicineReminder</span>}
+          <span className="logo-text">MedicineReminder</span>
         </Link>
-        <button
-          className="sidebar-toggle"
-          onClick={() => setCollapsed(!collapsed)}
-          aria-label="Toggle sidebar"
-        >
-          {collapsed ? '▶' : '◀'}
-        </button>
       </div>
 
       {/* Navigation Links */}
       <nav className="sidebar-nav">
         <div className="nav-section">
-          {!collapsed && <span className="nav-section-label">MAIN</span>}
+          <span className="nav-section-label">MAIN</span>
           <Link
             to="/dashboard"
             className={`sidebar-link ${isActive('/dashboard') ? 'sidebar-link--active' : ''}`}
           >
             <span className="link-icon">📊</span>
-            {!collapsed && <span className="link-text">Dashboard</span>}
+            <span className="link-text">Dashboard</span>
           </Link>
           <Link
             to="/medicines"
             className={`sidebar-link ${isActive('/medicines') ? 'sidebar-link--active' : ''}`}
           >
             <span className="link-icon">💊</span>
-            {!collapsed && <span className="link-text">Medicines</span>}
+            <span className="link-text">Medicines</span>
           </Link>
           <Link
             to="/add-medicine"
             className={`sidebar-link ${isActive('/add-medicine') ? 'sidebar-link--active' : ''}`}
           >
             <span className="link-icon">➕</span>
-            {!collapsed && <span className="link-text">Add Medicine</span>}
+            <span className="link-text">Add Medicine</span>
           </Link>
           <Link
             to="/tracking"
             className={`sidebar-link ${isActive('/tracking') ? 'sidebar-link--active' : ''}`}
           >
             <span className="link-icon">📈</span>
-            {!collapsed && <span className="link-text">Tracking</span>}
+            <span className="link-text">Tracking</span>
           </Link>
         </div>
 
         <div className="nav-section">
-          {!collapsed && <span className="nav-section-label">ACCOUNT</span>}
+          <span className="nav-section-label">ACCOUNT</span>
           <Link
             to="/profile"
             className={`sidebar-link ${isActive('/profile') ? 'sidebar-link--active' : ''}`}
           >
             <span className="link-icon">👤</span>
-            {!collapsed && <span className="link-text">{user?.name || 'Profile'}</span>}
+            <span className="link-text">{user?.name || 'Profile'}</span>
           </Link>
         </div>
       </nav>
@@ -100,7 +92,7 @@ const Navbar = () => {
       <div className="sidebar-footer">
         <button onClick={handleLogout} className="sidebar-logout">
           <span className="link-icon">🚪</span>
-          {!collapsed && <span className="link-text">Logout</span>}
+          <span className="link-text">Logout</span>
         </button>
       </div>
     </aside>
